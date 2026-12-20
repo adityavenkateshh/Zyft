@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZYFT · Lower &amp; Steady Game Ping</title>
+  <meta name="description" content="Zyft keeps your game ping low and steady on Windows." />
+  <link rel="icon" type="image/png" href="./assets/zyft-logo.png" />
+  <style>
+    :root {
+      --bg: #000000;
+      --panel: #080808;
+      --surface: #0f0f0f;
+      --border: #1e1e1e;
+      --border-strong: #323232;
+      --text: #ffffff;
+      --muted: #8a8a8a;
+      --lime: #a3ff12;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Animated grid + subtle mouse spotlight */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at 50% 25%, black 25%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle at 50% 25%, black 25%, transparent 80%);
+      animation: gridDrift 22s linear infinite;
+      pointer-events: none;
+    }
+    .spotlight {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 20%), rgba(255, 255, 255, 0.045), transparent 60%);
+      transition: opacity 0.3s ease;
+    }
+    @keyframes gridDrift {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(44px); }
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 15px 0;
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .brand:hover img { transform: scale(1.12) rotate(-6deg); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13px;
+    }
+    .nav-links a:not(.btn) {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:not(.btn):hover { color: var(--text); }
+
+    .btn {
+      display: inline-block;
+      background: var(--lime);
+      color: #000000;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.25s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 28px rgba(163, 255, 18, 0.35);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn.lg {
+      padding: 14px 28px;
+      font-size: 14px;
+    }
+
+    /* Entrance & float animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes pulseRing {
+      0% { r: 22; opacity: 0.5; }
+      100% { r: 42; opacity: 0; }
+    }
+    .anim-1 { animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .anim-2 { animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+    .anim-3 { animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 72px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 52px 0; }
+    }
+    h1 {
+      font-size: 50px;
+      line-height: 1.06;
+      letter-spacing: -1.2px;
+      margin: 0 0 18px 0;
+      font-weight: 800;
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 36px; }
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 440px;
+      margin: 0 0 30px 0;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .hero-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .diagram-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      animation: floatSlow 5.5s ease-in-out infinite;
+      transition: border-color 0.25s ease;
+    }
+    .diagram-card:hover { border-color: var(--border-strong); }
+    .diagram-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .diagram-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .live-readout {
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .packet-flow {
+      stroke-dasharray: 5 9;
+      animation: flowMove 0.9s linear infinite;
+    }
+    .packet-flow-alt {
+      stroke-dasharray: 4 12;
+      animation: flowMove 1.4s linear infinite;
+    }
+    @keyframes flowMove {
+      to { stroke-dashoffset: -28; }
+    }
+    .node-pulse {
+      animation: pulseRing 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    /* Sections */
+    section {
+      padding: 60px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 24px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 860px) {
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+    .card h3 {
+      margin: 0 0 8px 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .step-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="spotlight" id="spotlight"></div>
+
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img src="./assets/zyft-logo.png" alt="Zyft" />
+        <span>ZYFT</span>
+      </a>
+      <div class="nav-links">
+        <a href="#why">Why Zyft</a>
+        <a href="#start">How to Use</a>
+        <a class="btn" href="#download">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="hero">
+      <div>
+        <h1 class="anim-1">Stop Lag Spikes.<br />Keep Low Ping.</h1>
+        <p class="anim-2">
+          Zyft sends only your game traffic through fast, steady servers so your ping stays flat and smooth.
+        </p>
+        <div class="hero-actions anim-3">
+          <a id="download" class="btn lg" href="https://github.com/YOUR_USERNAME/YOUR_REPO/releases/latest/download/ZyftSetup.exe">
+            Download for Windows
+          </a>
+          <span class="hero-meta">Windows 10 / 11 · Free Setup</span>
+        </div>
+      </div>
+
+      <div class="diagram-card anim-2">
+        <div class="diagram-head">
+          <div class="diagram-title">Your Connection</div>
+          <div id="livePing" class="live-readout">ZYFT 32ms · Normal 68ms</div>
+        </div>
+        <svg viewBox="0 0 420 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg">
+          <line x1="16" y1="45" x2="404" y2="45" stroke="#181818" stroke-width="1" />
+          <line x1="16" y1="95" x2="404" y2="95" stroke="#181818" stroke-width="1" />
+          <line x1="16" y1="145" x2="404" y2="145" stroke="#181818" stroke-width="1" />
+
+          <!-- Unstable normal route -->
+          <polyline id="ispWave" fill="none" stroke="#3a3a3a" stroke-width="1.5" stroke-dasharray="4 4"
+            points="40,95 90,95 118,46 146,128 176,95 232,52 264,132 300,95 380,95" />
+
+          <!-- Steady Zyft route + moving packet stream -->
+          <line x1="40" y1="95" x2="380" y2="95" stroke="#242424" stroke-width="2" />
+          <line x1="40" y1="95" x2="380" y2="95" stroke="#ffffff" stroke-width="2" class="packet-flow" />
+
+          <!-- Backup lane -->
+          <path id="backupPath" d="M 48 111 Q 210 152 368 111" fill="none" stroke="#454545" stroke-width="1.2" class="packet-flow-alt" />
+
+          <!-- Pulse ring around Zyft server -->
+          <circle cx="210" cy="95" r="24" fill="none" stroke="#ffffff" stroke-width="1" class="node-pulse" />
+
+          <!-- Moving glowing packet dot -->
+          <circle r="3.5" fill="#ffffff">
+            <animateMotion dur="1.4s" repeatCount="indefinite" path="M 52,95 L 368,95" />
+          </circle>
+          <circle r="2.5" fill="#8a8a8a">
+            <animateMotion dur="1.9s" repeatCount="indefinite" path="M 48,111 Q 210,152 368,111" />
+          </circle>
+
+          <rect x="20" y="79" width="56" height="32" rx="4" fill="#080808" stroke="#2e2e2e" />
+          <text x="48" y="99" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif">YOU</text>
+
+          <rect x="172" y="76" width="76" height="38" rx="4" fill="#080808" stroke="#ffffff" />
+          <text x="210" y="99" fill="#ffffff" font-size="11" font-weight="800" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif">ZYFT</text>
+
+          <rect x="336" y="79" width="64" height="32" rx="4" fill="#080808" stroke="#2e2e2e" />
+          <text x="368" y="99" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif">GAME</text>
+
+          <text x="20" y="175" fill="#8a8a8a" font-size="10" font-family="Inter, Segoe UI, sans-serif">DASHED: NORMAL PING · SOLID: ZYFT STEADY PING</text>
+        </svg>
+      </div>
+    </div>
+
+    <section id="why">
+      <h2 class="section-title reveal">Why Zyft</h2>
+      <div class="grid-3">
+        <div class="card reveal">
+          <h3>No Sudden Spikes</h3>
+          <p>Checks your connection constantly. If your ping jumps, Zyft uses a backup path until it settles back down.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Games Only</h3>
+          <p>Only speeds up your selected game. Your browser, Discord, and downloads stay untouched.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Fixes Windows Lag</h3>
+          <p>One click turns off Windows network limits and boosts your game priority automatically.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="start">
+      <h2 class="section-title reveal">How to Use</h2>
+      <div class="grid-3">
+        <div class="card reveal">
+          <div class="step-num">STEP 1</div>
+          <h3>Install Zyft</h3>
+          <p>Download and run the installer. Everything you need is included.</p>
+        </div>
+        <div class="card reveal">
+          <div class="step-num">STEP 2</div>
+          <h3>Sign In</h3>
+          <p>Open Zyft as Administrator and sign in with your account.</p>
+        </div>
+        <div class="card reveal">
+          <div class="step-num">STEP 3</div>
+          <h3>Play</h3>
+          <p>Click Apply Tweaks once, pick your game, and launch it.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>ZYFT</span>
+    <span>WINDOWS 10 / 11</span>
+  </footer>
+
+  <script>
+    // Mouse spotlight
+    const spotlight = document.getElementById('spotlight');
+    window.addEventListener('pointermove', (e) => {
+      spotlight.style.setProperty('--mx', `${e.clientX}px`);
+      spotlight.style.setProperty('--my', `${e.clientY}px`);
+    });
+
+    // Scroll reveal with stagger
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = `${(i % 3) * 80}ms`;
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Live animated wave & ping readout
+    const ispWave = document.getElementById('ispWave');
+    const livePing = document.getElementById('livePing');
+    let tick = 0;
+
+    setInterval(() => {
+      tick += 0.25;
+      const pts = [];
+      for (let x = 40; x <= 380; x += 28) {
+        const spike = Math.sin(tick + x * 0.08) * 24 + Math.cos(tick * 1.7 + x * 0.04) * 14;
+        pts.push(`${x},${(95 + spike).toFixed(1)}`);
+      }
+      ispWave.setAttribute('points', pts.join(' '));
+
+      const normalMs = Math.round(54 + Math.abs(Math.sin(tick)) * 36);
+      const zyftMs = 32 + (Math.round(Math.sin(tick * 0.5)) === 0 ? 0 : 1);
+      livePing.textContent = `ZYFT ${zyftMs}ms · Normal ${normalMs}ms`;
+    }, 110);
+  </script>
+</body>
+</html>
