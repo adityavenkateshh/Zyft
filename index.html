@@ -1849,6 +1849,293 @@
       will-change: transform;
     }
 
+    /* ---------- Mobile compatibility ---------- */
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        gap: 32px;
+        padding: 36px 0 56px;
+        min-height: 0;
+      }
+
+      .hero-visual {
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+      }
+
+      .float-card {
+        position: static;
+        transform: none !important;
+        animation: none !important;
+        width: 100%;
+        max-width: 420px;
+      }
+
+      .fc-route {
+        display: block;
+      }
+
+      .fc-ping {
+        left: auto;
+        bottom: auto;
+      }
+
+      .hero-visual pre.globe {
+        font-size: clamp(4.8px, 1.35vw, 9.5px);
+        max-width: 100%;
+        overflow: hidden;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .wrap {
+        padding: 0 18px;
+      }
+
+      section {
+        padding: 68px 0;
+      }
+
+      .sec-head {
+        margin-bottom: 32px;
+      }
+
+      .sec-head p {
+        font-size: 15px;
+      }
+
+      .nav-inner {
+        height: 60px;
+      }
+
+      .nav-links {
+        gap: 10px;
+      }
+
+      .nav-links .btn.sm {
+        padding: 8px 12px;
+        font-size: 12.5px;
+      }
+
+      .theme-btn {
+        width: 34px;
+        height: 34px;
+      }
+
+      .brand {
+        font-size: 14px;
+        letter-spacing: 2.5px;
+      }
+
+      .brand img {
+        width: 24px;
+        height: 24px;
+      }
+
+      .lede {
+        font-size: 15.5px;
+        margin-bottom: 24px;
+      }
+
+      .cta-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .cta-row .btn {
+        justify-content: center;
+        width: 100%;
+      }
+
+      .meta-row {
+        gap: 12px 18px;
+        margin-top: 22px;
+        font-size: 12.5px;
+      }
+
+      .marquee {
+        padding: 16px 0;
+      }
+
+      .marquee-track span {
+        font-size: 18px;
+        padding: 0 18px;
+        gap: 36px;
+      }
+
+      .compare-top .stat {
+        padding: 16px 14px;
+        border-right: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .compare-top .stat:nth-child(2n) {
+        border-right: none;
+      }
+
+      .compare-top .stat:nth-last-child(-n+2) {
+        border-bottom: none;
+      }
+
+      .stat .v {
+        font-size: 26px;
+      }
+
+      .chart-box {
+        height: 230px;
+        padding: 14px 12px 8px;
+      }
+
+      .chart-foot {
+        padding: 0 14px 14px;
+        font-size: 11px;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .tile {
+        padding: 18px;
+        min-height: 300px;
+      }
+
+      .tile h3 {
+        font-size: 18px;
+      }
+
+      .tile p {
+        font-size: 13.5px;
+      }
+
+      .tile-visual {
+        min-height: 180px;
+        margin-bottom: 16px;
+      }
+
+      .apps {
+        padding: 14px 12px;
+      }
+
+      .app {
+        grid-template-columns: 94px 1fr 66px;
+        gap: 8px;
+        font-size: 10.5px;
+      }
+
+      .fec {
+        padding: 14px 10px;
+        gap: 16px;
+      }
+
+      .fec-row {
+        gap: 6px;
+      }
+
+      .pk {
+        width: 44px;
+        height: 44px;
+        font-size: 10.5px;
+      }
+
+      .fec-caption {
+        width: 100%;
+      }
+
+      .tw-list {
+        padding: 12px 14px;
+      }
+
+      .tw {
+        font-size: 12.5px;
+        gap: 10px;
+      }
+
+      .steps {
+        gap: 28px;
+      }
+
+      .step-n {
+        width: 52px;
+        height: 52px;
+        font-size: 15px;
+        margin-bottom: 16px;
+      }
+
+      .faq summary {
+        font-size: 15.5px;
+        padding: 18px 0;
+      }
+
+      .final {
+        padding: 36px 22px;
+        border-radius: 16px;
+        gap: 24px;
+      }
+
+      .final .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .final pre.globe {
+        font-size: clamp(4.6px, 1.45vw, 8.5px);
+        max-width: 100%;
+        overflow: hidden;
+      }
+
+      .footer-wordmark {
+        font-size: clamp(48px, 17vw, 140px);
+        letter-spacing: 0.12em;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      h1 {
+        font-size: 40px;
+      }
+
+      .games {
+        gap: 10px;
+      }
+
+      .game-cover {
+        height: 96px;
+      }
+
+      .game-body {
+        padding: 10px;
+      }
+
+      .game-body b {
+        font-size: 12.5px;
+      }
+
+      .pk {
+        width: 38px;
+        height: 38px;
+        font-size: 9.5px;
+      }
+
+      .hero-visual pre.globe {
+        font-size: clamp(3.9px, 1.25vw, 5.2px);
+      }
+
+      .final pre.globe {
+        font-size: clamp(3.9px, 1.35vw, 5.2px);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
 
       *,
@@ -2603,18 +2890,20 @@
       const { ctx, w, h } = fitCanvas(lanesCv);
       ctx.clearRect(0, 0, w, h);
       const lanes = [h * 0.3, h * 0.5, h * 0.7];
-      const x0 = 70, x1 = w - 110;
+      const compact = w < 380;
+      const x0 = compact ? 52 : 70;
+      const x1 = w - (compact ? 76 : 110);
       const cycle = 3200;
       const phase = (now % cycle) / cycle;
       const idx = Math.floor(now / cycle);
       if (idx !== laneSwitchAt) { laneSwitchAt = idx; spikingLane = laneActive; laneActive = (laneActive + 1) % 3; }
       const spiking = phase < 0.45 ? spikingLane : -1;
 
-      ctx.font = '600 11px "JetBrains Mono", Consolas, monospace';
+      ctx.font = `600 ${compact ? 10 : 11}px "JetBrains Mono", Consolas, monospace`;
       ctx.fillStyle = css('--text');
-      ctx.fillText('YOU', 18, h * 0.5 + 4);
+      ctx.fillText('YOU', compact ? 10 : 18, h * 0.5 + 4);
       ctx.textAlign = 'right';
-      ctx.fillText('GAME', w - 16, h * 0.5 + 4);
+      if (!compact) ctx.fillText('GAME', w - 16, h * 0.5 + 4);
       ctx.textAlign = 'left';
 
       lanes.forEach((y, k) => {
@@ -2641,7 +2930,8 @@
 
       // connectors
       ctx.strokeStyle = css('--border-strong'); ctx.lineWidth = 1;
-      lanes.forEach(y => { ctx.beginPath(); ctx.moveTo(50, h * 0.5); ctx.lineTo(x0, y); ctx.stroke(); });
+      const connX = compact ? 34 : 50;
+      lanes.forEach(y => { ctx.beginPath(); ctx.moveTo(connX, h * 0.5); ctx.lineTo(x0, y); ctx.stroke(); });
 
       if (now - lastSpawn > 140) { lastSpawn = now; packets.push({ lane: laneActive, x: x0 }); }
       for (let i = packets.length - 1; i >= 0; i--) {
@@ -2658,10 +2948,14 @@
     function loop(now) {
       if (!reduceMotion) {
         scrollYSmooth += (scrollYTarget - scrollYSmooth) * 0.1;
-        if (scrollYSmooth < 950) {
+        if (scrollYSmooth < 950 && window.innerWidth > 980) {
           if (heroGlobeEl) heroGlobeEl.style.transform = `translate3d(0, ${(scrollYSmooth * 0.14).toFixed(1)}px, 0)`;
           if (fcRoute) fcRoute.style.transform = `translate3d(0, ${(scrollYSmooth * -0.09).toFixed(1)}px, 0)`;
           if (fcPing) fcPing.style.transform = `translate3d(0, ${(scrollYSmooth * 0.07).toFixed(1)}px, 0)`;
+        } else if (window.innerWidth <= 980) {
+          if (heroGlobeEl) heroGlobeEl.style.transform = '';
+          if (fcRoute) fcRoute.style.transform = '';
+          if (fcPing) fcPing.style.transform = '';
         }
         if (now - lastGlobeFrame > 66) {
           lastGlobeFrame = now;
@@ -2681,18 +2975,20 @@
     new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { twTile.classList.add('in'); o.disconnect(); } }), { threshold: 0.4 }).observe(twTile);
 
     if (!reduceMotion) {
-      /* ---------- Magnetic buttons ---------- */
-      document.querySelectorAll('.btn').forEach(btn => {
-        btn.addEventListener('pointermove', (e) => {
-          const r = btn.getBoundingClientRect();
-          const dx = (e.clientX - (r.left + r.width / 2)) * 0.14;
-          const dy = (e.clientY - (r.top + r.height / 2)) * 0.2;
-          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      /* ---------- Magnetic buttons (pointer devices only) ---------- */
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.btn').forEach(btn => {
+          btn.addEventListener('pointermove', (e) => {
+            const r = btn.getBoundingClientRect();
+            const dx = (e.clientX - (r.left + r.width / 2)) * 0.14;
+            const dy = (e.clientY - (r.top + r.height / 2)) * 0.2;
+            btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+          });
+          btn.addEventListener('pointerleave', () => {
+            btn.style.transform = '';
+          });
         });
-        btn.addEventListener('pointerleave', () => {
-          btn.style.transform = '';
-        });
-      });
+      }
 
       /* ---------- Footer wordmark parallax ---------- */
       const footerEl = document.querySelector('.site-footer');
